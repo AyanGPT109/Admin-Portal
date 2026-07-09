@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Registration Requests — Healthcare Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="doctors">
+  <div class="app-layout" data-app-layout>
+    <main class="main-content" data-page-content>
+      <div class="space-y">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Doctor Registration Requests</h1>
+            <p>Doctors awaiting admin approval</p>
+          </div>
+          <a href="doctors.html" class="btn btn-outline">Back to Doctors</a>
+        </div>
+
+        <div class="card"><div class="card-body">
+          <div class="search-input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="form-input" placeholder="Search by doctor name, specialty, or request ID...">
+          </div>
+        </div></div>
+
+        <div class="grid-4">
+          <div class="card stat-card"><div class="card-body"><div class="stat-label">Pending Requests</div><div class="stat-value">3</div></div></div>
+          <div class="card stat-card"><div class="card-body"><div class="stat-label">Approved This Week</div><div class="stat-value">12</div></div></div>
+          <div class="card stat-card"><div class="card-body"><div class="stat-label">Rejected</div><div class="stat-value">3</div></div></div>
+          <div class="card stat-card"><div class="card-body"><div class="stat-label">Avg Review Time</div><div class="stat-value">2.4d</div></div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>All Requests (3)</h3></div>
+          <div class="card-body table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Doctor Name</th><th>Specialty</th><th>Registration Date</th><th>Source</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="doctor-cell"><div class="avatar">DA</div><div><div style="font-weight:500">Dr. Alex Rivera</div><div class="sub">REQ-2401</div></div></div></td>
+                  <td>Cardiology</td><td>Feb 6, 2026</td><td><span class="badge badge-blue">Doctor Portal</span></td>
+                  <td><span class="badge badge-amber">Pending</span></td><td><button class="btn btn-ghost btn-sm" type="button">View Details</button></td>
+                </tr>
+                <tr>
+                  <td><div class="doctor-cell"><div class="avatar">DR</div><div><div style="font-weight:500">Dr. Rachel Kim</div><div class="sub">REQ-2402</div></div></div></td>
+                  <td>Neurology</td><td>Feb 5, 2026</td><td><span class="badge badge-blue">Doctor Portal</span></td>
+                  <td><span class="badge badge-amber">Pending</span></td><td><button class="btn btn-ghost btn-sm" type="button">View Details</button></td>
+                </tr>
+                <tr>
+                  <td><div class="doctor-cell"><div class="avatar">DM</div><div><div style="font-weight:500">Dr. Marcus Johnson</div><div class="sub">REQ-2403</div></div></div></td>
+                  <td>Orthopedics</td><td>Feb 4, 2026</td><td><span class="badge badge-blue">Doctor Portal</span></td>
+                  <td><span class="badge badge-amber">Pending</span></td><td><button class="btn btn-ghost btn-sm" type="button">View Details</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

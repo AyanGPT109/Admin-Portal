@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Settings — Healthcare Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="settings">
+  <div class="app-layout" data-app-layout>
+    <main class="main-content" data-page-content>
+      <div class="space-y">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>System Settings</h1>
+            <p>Configure application settings and preferences</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-save-settings>Save Changes</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="general" type="button">General</button>
+          <button class="tab-btn" data-tab="disclaimers" type="button">Medical Disclaimers</button>
+          <button class="tab-btn" data-tab="notifications" type="button">Notifications</button>
+          <button class="tab-btn" data-tab="security" type="button">Security & Access</button>
+          <button class="tab-btn" data-tab="audit" type="button">Audit Logs</button>
+        </div>
+
+        <div id="tab-general" class="tab-content active">
+          <div class="card"><div class="card-header"><h3>General Settings</h3></div>
+            <div class="card-body">
+              <div class="form-group"><label>Organization Name</label><input class="form-input" value="HealthCare Admin"></div>
+              <div class="form-group"><label>Support Email</label><input type="email" class="form-input" value="support@healthcare.com"></div>
+              <div class="form-group"><label>Timezone</label><input class="form-input" value="America/Los_Angeles (PST)"></div>
+              <div class="switch-row"><div><div class="title">Enable Patient Self-Registration</div><div class="desc">Allow patients to start onboarding without admin creation</div></div><label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label></div>
+              <div class="switch-row"><div><div class="title">Automatic Doctor Assignment</div><div class="desc">Auto-assign cases based on availability and workload</div></div><label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label></div>
+              <div class="switch-row"><div><div class="title">Maintenance Mode</div><div class="desc">Temporarily disable patient access for system maintenance</div></div><label class="switch"><input type="checkbox"><span class="switch-slider"></span></label></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><h3>SLA Settings</h3></div>
+            <div class="card-body">
+              <div class="form-group"><label>Standard Review SLA (hours)</label><input type="number" class="form-input" value="24"></div>
+              <div class="form-group"><label>Urgent Review SLA (hours)</label><input type="number" class="form-input" value="4"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-disclaimers" class="tab-content">
+          <div class="card"><div class="card-header"><h3>Medical Disclaimer Templates</h3><p>Configure disclaimers shown to patients during onboarding</p></div>
+            <div class="card-body">
+              <div class="form-group"><label>General Disclaimer</label><textarea class="form-textarea">This onboarding questionnaire is designed to collect information for administrative purposes only. The questions and responses do not constitute medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</textarea></div>
+              <div class="form-group"><label>Consent & Authorization Text</label><textarea class="form-textarea">By submitting this form, you authorize our healthcare professionals to review the information provided and contact you if additional information is needed. You understand that this is an administrative review process and does not establish a patient-provider relationship.</textarea></div>
+              <div class="form-group"><label>Privacy Notice</label><textarea class="form-textarea">Your information is protected under applicable healthcare privacy regulations. We use appropriate safeguards to protect your personal and medical information from unauthorized access or disclosure.</textarea></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-notifications" class="tab-content">
+          <div class="card"><div class="card-header"><h3>Notification Settings</h3></div>
+            <div class="card-body">
+              <div class="switch-row"><div><div class="title">Email Notifications for New Cases</div><div class="desc">Notify admins when new patients submit onboarding</div></div><label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label></div>
+              <div class="switch-row"><div><div class="title">SLA Warning Notifications</div><div class="desc">Alert when cases are approaching SLA deadline</div></div><label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label></div>
+              <div class="switch-row"><div><div class="title">Doctor Registration Alerts</div><div class="desc">Notify when new doctor registration requests arrive</div></div><label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-security" class="tab-content">
+          <div class="card"><div class="card-header"><h3>Security & Access</h3></div>
+            <div class="card-body">
+              <div class="switch-row"><div><div class="title">Two-Factor Authentication</div><div class="desc">Require 2FA for all admin users</div></div><label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label></div>
+              <div class="switch-row"><div><div class="title">Session Timeout</div><div class="desc">Auto-logout after 30 minutes of inactivity</div></div><label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label></div>
+              <div class="form-group" style="margin-top:1rem"><label>Password Policy</label>
+                <label style="display:flex;align-items:center;gap:0.5rem;margin:0.5rem 0"><input type="checkbox" class="checkbox" checked disabled> Minimum 8 characters</label>
+                <label style="display:flex;align-items:center;gap:0.5rem"><input type="checkbox" class="checkbox" checked> Expire passwords every 90 days</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-audit" class="tab-content">
+          <div class="card"><div class="card-header"><h3>Audit Logs</h3><p>Track administrative actions and system changes</p></div>
+            <div class="card-body table-wrap">
+              <table class="data-table">
+                <thead><tr><th>User</th><th>Action</th><th>Target</th><th>Timestamp</th><th>IP Address</th></tr></thead>
+                <tbody>
+                  <tr><td>Admin User</td><td>Updated system settings</td><td>SLA Settings</td><td style="color:var(--slate-500)">Feb 8, 2026 at 10:15 AM</td><td style="color:var(--slate-500)">192.168.1.10</td></tr>
+                  <tr><td>Admin User</td><td>Approved doctor request</td><td>REQ-2398</td><td style="color:var(--slate-500)">Feb 8, 2026 at 9:42 AM</td><td style="color:var(--slate-500)">192.168.1.10</td></tr>
+                  <tr><td>Operations Manager</td><td>Viewed patient list</td><td>—</td><td style="color:var(--slate-500)">Feb 7, 2026 at 5:30 PM</td><td style="color:var(--slate-500)">192.168.1.15</td></tr>
+                  <tr><td>Admin User</td><td>Added new user</td><td>U-104</td><td style="color:var(--slate-500)">Feb 7, 2026 at 4:22 PM</td><td style="color:var(--slate-500)">192.168.1.12</td></tr>
+                </tbody>
+              </table>
+              <button class="btn btn-outline" style="width:100%;margin-top:1rem" type="button">Load More Logs</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

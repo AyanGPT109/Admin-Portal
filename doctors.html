@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors — Healthcare Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="doctors">
+  <div class="app-layout" data-app-layout>
+    <main class="main-content" data-page-content>
+      <div class="space-y">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Doctors</h1>
+            <p>Manage medical professionals and their case assignments</p>
+          </div>
+          <div class="page-actions">
+            <a href="doctor-requests.html" class="btn btn-outline">View Requests</a>
+            <button class="btn btn-primary" type="button">Add Doctor</button>
+          </div>
+        </div>
+
+        <div class="card"><div class="card-body">
+          <div class="search-input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="form-input" placeholder="Search by doctor name, specialty, or ID...">
+          </div>
+        </div></div>
+
+        <div class="grid-4">
+          <div class="card stat-card"><div class="card-body"><div class="stat-label">Total Doctors</div><div class="stat-value">5</div></div></div>
+          <div class="card stat-card"><div class="card-body"><div class="stat-label">Active Cases</div><div class="stat-value">50</div></div></div>
+          <div class="card stat-card"><div class="card-body"><div class="stat-label">Avg Turnaround</div><div class="stat-value">18h</div></div></div>
+          <div class="card stat-card"><div class="card-body"><div class="stat-label">Available Now</div><div class="stat-value">4</div></div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>All Doctors</h3></div>
+          <div class="card-body table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Doctor</th><th>Specialty</th><th>License Status</th><th>Assigned Cases</th><th>Completed Reviews</th><th>Avg Turnaround</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="doctor-cell"><div class="avatar">DJ</div><div><div style="font-weight:500">Dr. James Chen</div><div class="sub">D-101</div></div></div></td>
+                  <td>Internal Medicine</td><td><span class="badge badge-green">Active</span></td><td>12</td><td>248</td><td>18 hrs</td>
+                  <td><span class="badge badge-green">Available</span></td>
+                  <td><a href="doctor-detail.html?id=D-101" class="btn btn-ghost btn-sm">View</a></td>
+                </tr>
+                <tr>
+                  <td><div class="doctor-cell"><div class="avatar">DE</div><div><div style="font-weight:500">Dr. Emily Taylor</div><div class="sub">D-102</div></div></div></td>
+                  <td>Family Medicine</td><td><span class="badge badge-green">Active</span></td><td>8</td><td>312</td><td>14 hrs</td>
+                  <td><span class="badge badge-green">Available</span></td>
+                  <td><a href="doctor-detail.html?id=D-102" class="btn btn-ghost btn-sm">View</a></td>
+                </tr>
+                <tr>
+                  <td><div class="doctor-cell"><div class="avatar">DS</div><div><div style="font-weight:500">Dr. Sarah Williams</div><div class="sub">D-103</div></div></div></td>
+                  <td>Pediatrics</td><td><span class="badge badge-green">Active</span></td><td>15</td><td>189</td><td>22 hrs</td>
+                  <td><span class="badge badge-amber">Busy</span></td>
+                  <td><a href="doctor-detail.html?id=D-103" class="btn btn-ghost btn-sm">View</a></td>
+                </tr>
+                <tr>
+                  <td><div class="doctor-cell"><div class="avatar">DM</div><div><div style="font-weight:500">Dr. Michael Brown</div><div class="sub">D-104</div></div></div></td>
+                  <td>General Practice</td><td><span class="badge badge-green">Active</span></td><td>5</td><td>156</td><td>16 hrs</td>
+                  <td><span class="badge badge-green">Available</span></td>
+                  <td><a href="doctor-detail.html?id=D-104" class="btn btn-ghost btn-sm">View</a></td>
+                </tr>
+                <tr>
+                  <td><div class="doctor-cell"><div class="avatar">DL</div><div><div style="font-weight:500">Dr. Lisa Martinez</div><div class="sub">D-105</div></div></div></td>
+                  <td>Internal Medicine</td><td><span class="badge badge-green">Active</span></td><td>10</td><td>276</td><td>20 hrs</td>
+                  <td><span class="badge badge-green">Available</span></td>
+                  <td><a href="doctor-detail.html?id=D-105" class="btn btn-ghost btn-sm">View</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

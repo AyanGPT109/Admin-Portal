@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — Healthcare Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="profile">
+  <div class="app-layout" data-app-layout>
+    <main class="main-content" data-page-content>
+      <div class="space-y">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>My Profile</h1>
+            <p>Manage your account information and preferences</p>
+          </div>
+          <div class="page-actions" id="profile-actions">
+            <button class="btn btn-primary" id="edit-profile-btn" type="button">Edit Profile</button>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div>
+            <div class="card"><div class="card-body profile-card-center">
+              <div class="avatar lg" style="margin-bottom:1rem">AU</div>
+              <h2 id="profile-name" style="font-size:1.125rem;font-weight:500">Admin User</h2>
+              <p id="profile-email-display" style="font-size:0.875rem;color:var(--slate-500);margin:0.25rem 0 0.75rem">admin@healthcare.com</p>
+              <span class="badge badge-purple">Super Admin</span>
+              <div class="profile-meta">
+                <div class="profile-meta-item">Role: Super Admin</div>
+                <div class="profile-meta-item" id="profile-location">New York, NY</div>
+                <div class="profile-meta-item">Member since Jan 2024</div>
+              </div>
+            </div></div>
+            <div class="card" style="margin-top:1.5rem"><div class="card-header"><h3>Activity</h3></div>
+              <div class="card-body">
+                <div class="activity-row"><span>Last Login</span><span>Today, 9:24 AM</span></div>
+                <div class="activity-row"><span>Total Sessions</span><span>342</span></div>
+                <div class="activity-row"><span>Actions Today</span><span>28</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card"><div class="card-header"><h3>Personal Information</h3><p>Update your personal details</p></div>
+              <div class="card-body">
+                <div class="form-grid-2">
+                  <div class="form-group"><label class="small">First Name</label><input id="firstName" class="form-input" disabled></div>
+                  <div class="form-group"><label class="small">Last Name</label><input id="lastName" class="form-input" disabled></div>
+                </div>
+                <div class="form-group"><label class="small">Email Address</label><input id="profile-email" type="email" class="form-input" disabled></div>
+                <div class="form-group"><label class="small">Phone Number</label><input id="phone" class="form-input" disabled></div>
+                <div class="form-grid-2">
+                  <div class="form-group"><label class="small">Department</label><input id="department" class="form-input" disabled></div>
+                  <div class="form-group"><label class="small">Location</label><input id="location" class="form-input" disabled></div>
+                </div>
+                <div class="form-group"><label class="small">Bio</label><textarea id="bio" class="form-textarea" disabled></textarea></div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:1.5rem"><div class="card-header"><h3>Security</h3><p>Manage your password and security settings</p></div>
+              <div class="card-body">
+                <button class="btn btn-outline" type="button">Change Password</button>
+                <div class="switch-row" style="margin-top:1rem"><div><div class="title">Two-Factor Authentication</div><div class="desc">Add an extra layer of security to your account</div></div><label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
